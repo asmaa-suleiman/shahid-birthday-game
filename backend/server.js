@@ -27,20 +27,34 @@ app.get("/api/test", (req, res) => {
   });
 });
 
-// Submission routes
+// Routes
 app.use("/api/submissions", submissionRoutes);
-
 app.use("/api/auth", authRoutes);
 app.use("/api/shahid", shahidRoutes);
-// Start server
-const PORT = process.env.PORT || 4000;
 
-const startServer = async () => {
-  await connectDB();
+// Connect to MongoDB
+const dbReady = connectDB();
 
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
-};
+// Wait for the database before handling requests
+app.use(async (req, res, next) => {
+  try {
+    await dbReady;
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
-startServer();
+// Run locally only
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 4000;
+
+  dbReady.then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  }).catch(console.error);
+}
+
+// Export Express app for Vercel
+export default app;
