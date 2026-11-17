@@ -15,7 +15,7 @@ export default function ShahidLogin({ onLogin }) {
 
     try {
       const response = await axios.post(
-        "http://localhost:4000/api/shahid/login",
+        "https://shahid-birthday-game-vfjs.vercel.app/api/shahid/login",
         { username, password },
       );
 

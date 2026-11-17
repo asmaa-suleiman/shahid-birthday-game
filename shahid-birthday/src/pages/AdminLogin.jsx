@@ -15,7 +15,7 @@ export default function AdminLogin({ onLogin }) {
 
     try {
       const response = await axios.post(
-        "http://localhost:4000/api/auth/login",
+        "https://shahid-birthday-game-vfjs.vercel.app/api/auth/login",
         { username, password },
       );
 
