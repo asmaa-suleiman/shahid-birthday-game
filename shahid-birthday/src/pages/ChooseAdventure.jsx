@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/ChooseAdventure.css";
+import "../styles/chooseAdventure.css";
 
 // Background
 import background from "../assets/background2.png";
