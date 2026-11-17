@@ -70,7 +70,7 @@ function BirthdayApp() {
 
     try {
       const response = await axios.post(
-        "http://localhost:4000/api/submissions",
+        "https://shahid-birthday-game-vfjs.vercel.app/api/submissions",
         {
           playerName: player?.name,
           avatar: player?.avatar,
