@@ -1,0 +1,632 @@
+/* ========================================
+   SHAHID'S BIRTHDAY QUESTIONS
+   PURPLE BEDROOM THEME
+======================================== */
+
+.birthday-questions-page {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #210b4c;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.birthday-questions-container {
+  position: absolute;
+
+  /* Match the purple board in the image */
+  left: 28%;
+  top: 17%;
+  width: 44%;
+  height: 47%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1.5%;
+  box-sizing: border-box;
+  text-align: center;
+
+  z-index: 2;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.questions-header {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.questions-sparkle {
+  display: block;
+  color: #ffe1a2;
+  font-size: clamp(12px, 1.5vw, 23px);
+  margin-bottom: 5px;
+  text-shadow: 0 0 12px #ffb8f0;
+  animation: quizTwinkle 2s ease-in-out infinite;
+}
+
+.questions-header h1 {
+  font-size: clamp(16px, 1.65vw, 28px);
+  font-weight: 900;
+  color: #fff0b9;
+
+  margin: 0 0 7px;
+
+  text-shadow:
+    2px 3px 0 #5a287e,
+    0 0 15px rgba(255, 189, 244, 0.5);
+}
+
+.questions-header p {
+  font-size: clamp(10px, 0.85vw, 14px);
+  line-height: 1.4;
+  color: #f9e6ff;
+  margin: 0;
+}
+
+/* ========================================
+   PROGRESS BAR
+======================================== */
+
+.questions-progress {
+  width: 90%;
+  margin: 13px 0;
+  flex-shrink: 0;
+}
+
+.questions-progress-info {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: clamp(10px, 0.75vw, 12px);
+  font-weight: bold;
+  color: #fff0d7;
+
+  margin-bottom: 6px;
+}
+
+.questions-progress-track {
+  width: 100%;
+  height: 9px;
+
+  background: rgba(35, 10, 73, 0.55);
+  border: 1px solid rgba(255, 208, 255, 0.6);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.questions-progress-fill {
+  height: 100%;
+  border-radius: 30px;
+
+  background: linear-gradient(90deg, #ffc0e9, #ffe39b, #ffb5dd);
+
+  box-shadow: 0 0 12px #ffc4f0;
+  transition: width 0.4s ease;
+}
+
+/* ========================================
+   QUESTION AREA
+======================================== */
+
+.question-card {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  padding: 0;
+  margin: 0;
+
+  animation: quizQuestionAppear 0.4s ease;
+}
+
+.question-decoration {
+  font-size: clamp(18px, 2vw, 30px);
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 8px #ffb6f1);
+}
+
+.question-card h2 {
+  color: #fff6dc;
+  font-size: clamp(14px, 1.35vw, 22px);
+  font-weight: 800;
+  line-height: 1.3;
+
+  margin: 0 0 12px;
+
+  text-shadow: 1px 2px 4px #482064;
+}
+
+/* ========================================
+   ANSWER TEXT AREA
+======================================== */
+
+.question-card textarea {
+  display: block;
+  width: 90%;
+  height: clamp(55px, 9vh, 110px);
+  min-height: 0;
+
+  padding: 13px 17px;
+  box-sizing: border-box;
+
+  background: rgba(38, 14, 83, 0.65);
+
+  border: 2px solid #d7a5ff;
+  border-radius: 15px;
+
+  outline: none;
+  resize: none;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(12px, 0.95vw, 16px);
+  line-height: 1.5;
+
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.15),
+    0 0 12px rgba(255, 177, 255, 0.15);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.question-card textarea:focus {
+  border-color: #ffe0a5;
+
+  box-shadow:
+    0 0 15px rgba(255, 209, 158, 0.45),
+    inset 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.question-card textarea::placeholder {
+  color: #d4b4e8;
+  opacity: 0.85;
+}
+
+.question-character-count {
+  display: block;
+  width: 90%;
+  text-align: right;
+
+  margin-top: 5px;
+
+  color: #f1d6ff;
+  font-size: 10px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.questions-buttons {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 12px;
+  flex-shrink: 0;
+}
+
+.questions-buttons button {
+  border: 2px solid rgba(255, 220, 255, 0.7);
+  border-radius: 12px;
+
+  padding: 9px 17px;
+
+  font-family: inherit;
+  font-size: clamp(11px, 0.85vw, 14px);
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.questions-buttons button:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.questions-buttons button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.questions-back {
+  background: #6d459d;
+  color: #fff2ff;
+  box-shadow: 0 4px 0 #44216d;
+}
+
+.questions-back:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.questions-skip {
+  background: rgba(40, 13, 79, 0.45);
+  color: #ffe0ff;
+}
+
+.questions-next {
+  background: linear-gradient(180deg, #ffd7a4, #ff9acb);
+
+  color: #612c77;
+
+  box-shadow:
+    0 4px 0 #a354a0,
+    0 0 12px rgba(255, 173, 224, 0.3);
+}
+
+.questions-next:hover {
+  box-shadow:
+    0 5px 0 #a354a0,
+    0 0 18px rgba(255, 173, 224, 0.6);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.questions-footer {
+  color: #f7d7ff;
+  font-size: clamp(9px, 0.75vw, 12px);
+
+  margin: 12px 0 0;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes quizTwinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes quizQuestionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   LAPTOP / SMALL DESKTOP
+======================================== */
+
+@media (max-width: 1100px) {
+  .birthday-questions-container {
+    left: 28%;
+    width: 44%;
+    top: 16%;
+    height: 49%;
+    padding: 1%;
+  }
+
+  .questions-progress {
+    margin: 9px 0;
+  }
+
+  .question-card h2 {
+    margin-bottom: 8px;
+  }
+
+  .questions-buttons {
+    margin-top: 8px;
+  }
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 850px) {
+  .birthday-questions-page {
+    background-size: cover;
+    background-position: center;
+  }
+
+  /*
+    On narrower screens the board in the
+    background may be cropped.
+    Use a separate floating game panel.
+  */
+
+  .birthday-questions-container {
+    position: relative;
+
+    left: auto;
+    top: auto;
+
+    width: min(90%, 600px);
+    height: auto;
+    max-height: 90dvh;
+
+    padding: 25px 22px;
+
+    background: rgba(79, 34, 128, 0.94);
+
+    border: 3px solid #dca6ff;
+    border-radius: 25px;
+
+    box-shadow:
+      0 0 0 5px rgba(70, 25, 115, 0.5),
+      0 12px 35px rgba(12, 0, 35, 0.45);
+
+    overflow-y: auto;
+  }
+
+  .questions-header h1 {
+    font-size: 25px;
+  }
+
+  .questions-header p {
+    font-size: 13px;
+  }
+
+  .questions-progress {
+    margin: 18px 0;
+  }
+
+  .question-card {
+    flex: initial;
+  }
+
+  .question-card h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .question-card textarea {
+    height: 120px;
+    font-size: 15px;
+  }
+
+  .questions-buttons button {
+    font-size: 13px;
+    padding: 11px 16px;
+  }
+}
+
+/* ========================================
+   MOBILE PHONES
+======================================== */
+
+@media (max-width: 600px) {
+  .birthday-questions-page {
+    height: 100dvh;
+    padding: 12px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .birthday-questions-container {
+    width: 100%;
+    max-width: 420px;
+    max-height: calc(100dvh - 24px);
+
+    padding: 23px 17px;
+
+    border-radius: 22px;
+    border-width: 2px;
+
+    background: rgba(72, 30, 121, 0.95);
+  }
+
+  .questions-sparkle {
+    font-size: 20px;
+  }
+
+  .questions-header h1 {
+    font-size: clamp(20px, 5.5vw, 25px);
+    line-height: 1.25;
+  }
+
+  .questions-header p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+
+  .questions-progress {
+    width: 100%;
+    margin: 22px 0;
+  }
+
+  .questions-progress-info {
+    font-size: 11px;
+  }
+
+  .question-decoration {
+    font-size: 29px;
+    margin-bottom: 12px;
+  }
+
+  .question-card h2 {
+    font-size: clamp(18px, 4.7vw, 22px);
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .question-card textarea {
+    width: 100%;
+    height: 145px;
+
+    font-size: 15px;
+    padding: 15px;
+
+    border-radius: 14px;
+  }
+
+  .question-character-count {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .questions-buttons {
+    width: 100%;
+    margin-top: 25px;
+    gap: 7px;
+  }
+
+  .questions-buttons button {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 12px;
+    border-radius: 11px;
+  }
+
+  .questions-next {
+    flex: 1.3 !important;
+  }
+
+  .questions-footer {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 23px;
+  }
+}
+
+/* ========================================
+   SMALL PHONES
+======================================== */
+
+@media (max-width: 380px) {
+  .birthday-questions-container {
+    padding: 16px 12px;
+  }
+
+  .questions-header h1 {
+    font-size: 19px;
+  }
+
+  .questions-progress {
+    margin: 13px 0;
+  }
+
+  .question-card h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+
+  .question-card textarea {
+    height: 105px;
+    font-size: 13px;
+  }
+
+  .questions-buttons {
+    margin-top: 15px;
+  }
+
+  .questions-buttons button {
+    padding: 10px 5px;
+    font-size: 11px;
+  }
+
+  .questions-footer {
+    margin-top: 14px;
+  }
+}
+
+/* ========================================
+   SHORT SCREENS / LANDSCAPE PHONES
+======================================== */
+
+@media (max-height: 650px) and (min-width: 851px) {
+  .birthday-questions-container {
+    top: 13%;
+    height: 53%;
+  }
+
+  .questions-header h1 {
+    font-size: 17px;
+  }
+
+  .questions-header p {
+    font-size: 11px;
+  }
+
+  .questions-progress {
+    margin: 7px 0;
+  }
+
+  .question-decoration {
+    font-size: 17px;
+  }
+
+  .question-card textarea {
+    height: 55px;
+  }
+
+  .questions-footer {
+    margin-top: 5px;
+  }
+}
+
+@media (max-height: 650px) and (max-width: 850px) {
+  .birthday-questions-container {
+    max-height: calc(100dvh - 20px);
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  .questions-progress {
+    margin: 10px 0;
+  }
+
+  .question-card textarea {
+    height: 80px;
+  }
+}

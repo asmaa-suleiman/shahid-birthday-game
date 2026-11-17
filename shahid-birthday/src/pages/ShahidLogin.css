@@ -1,0 +1,145 @@
+.shahid-login-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 20% 20%, #59418b 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, #39296c 0%, transparent 40%), #18112f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.shahid-login-card {
+  width: min(100%, 440px);
+  background: linear-gradient(145deg, #392758, #251a43);
+  border: 2px solid #c9a46c;
+  border-radius: 24px;
+  padding: 38px 32px;
+  text-align: center;
+  box-shadow: 0 20px 70px #0007;
+  z-index: 1;
+}
+
+.shahid-login-crown {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.shahid-login-card h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  color: #ffdda2;
+  margin-bottom: 14px;
+}
+
+.shahid-login-subtitle {
+  color: #e4d3f6;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.shahid-login-divider {
+  color: #f3c87c;
+  margin: 23px 0;
+  letter-spacing: 10px;
+}
+
+.shahid-login-card label {
+  display: block;
+  text-align: left;
+  margin: 15px 0 7px;
+  color: #f7d9a4;
+  font-size: 14px;
+}
+
+.shahid-login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border-radius: 11px;
+  border: 1px solid #8366a7;
+  background: #1d1435;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.shahid-login-card input:focus {
+  border-color: #f6d08d;
+}
+
+.shahid-login-card button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffe3a6, #e7b76b);
+  color: #352043;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.shahid-login-card button:hover {
+  transform: translateY(-3px);
+}
+
+.shahid-login-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.shahid-login-error {
+  color: #ffb6c3;
+  font-size: 13px;
+}
+
+.shahid-login-footer {
+  margin-top: 23px;
+  font-size: 12px;
+  color: #bda9d4;
+}
+
+.shahid-login-sparkle {
+  position: absolute;
+  color: #ffe0a1;
+  font-size: 35px;
+  animation: shahidTwinkle 3s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 15%;
+  left: 15%;
+}
+.sparkle-two {
+  top: 25%;
+  right: 18%;
+  animation-delay: 1s;
+}
+.sparkle-three {
+  bottom: 15%;
+  left: 25%;
+  animation-delay: 2s;
+}
+
+@keyframes shahidTwinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 480px) {
+  .shahid-login-card {
+    padding: 30px 22px;
+  }
+}

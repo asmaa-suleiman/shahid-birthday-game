@@ -1,0 +1,495 @@
+/* =========================================
+   CHOPPING STAGE — MAIN SCENE
+========================================= */
+
+.chopping-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 650px;
+  overflow: hidden;
+
+  background-color: #241039;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+  user-select: none;
+}
+
+.chopping-scene * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   STAGE 2 TITLE
+========================================= */
+
+.chopping-title {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: clamp(270px, 37vw, 550px);
+  max-width: 90%;
+  height: auto;
+
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.chopping-progress,
+.chopping-cut-counter {
+  position: absolute;
+  top: 20px;
+  z-index: 6;
+
+  padding: 10px 16px;
+
+  border: 2px solid #e9ae65;
+  border-radius: 20px;
+
+  background: rgba(53, 19, 79, 0.92);
+  color: #ffe3a6;
+
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 800;
+
+  box-shadow: 0 5px 15px #0004;
+}
+
+.chopping-progress {
+  left: 20px;
+}
+
+.chopping-cut-counter {
+  right: 20px;
+}
+
+/* =========================================
+   INGREDIENT ON CUTTING BOARD
+========================================= */
+
+.chopping-food-area {
+  position: absolute;
+
+  left: 50%;
+  top: 72%;
+
+  transform: translate(-50%, -50%);
+
+  width: clamp(160px, 24vw, 340px);
+
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chopping-food {
+  width: 100%;
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.25s ease;
+}
+
+.chopping-food img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.35));
+}
+
+.chopping-food-finished {
+  animation: chopping-pop 0.4s ease;
+}
+
+.chopping-food-label {
+  margin-top: -5px;
+  padding: 8px 15px;
+
+  background: rgba(49, 17, 70, 0.9);
+
+  border: 2px solid #e9ae65;
+  border-radius: 20px;
+
+  color: #ffe3a6;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =========================================
+   DRAGGABLE KNIFE
+========================================= */
+
+.chopping-knife {
+  position: absolute;
+
+  width: clamp(100px, 15vw, 210px);
+  aspect-ratio: 1;
+
+  z-index: 8;
+
+  cursor: grab;
+
+  transform: translate(-50%, -50%) rotate(-25deg);
+
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chopping-knife img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.4));
+}
+
+.chopping-knife-dragging {
+  cursor: grabbing;
+
+  transform: translate(-50%, -50%) rotate(-45deg) scale(1.08);
+}
+
+/* =========================================
+   SHAHID
+========================================= */
+
+.chopping-shahid {
+  position: absolute;
+
+  right: 2%;
+  bottom: 2%;
+
+  z-index: 4;
+
+  width: clamp(145px, 20vw, 290px);
+
+  pointer-events: none;
+}
+
+.chopping-shahid img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+}
+
+/* =========================================
+   SHAHID SPEECH BUBBLE
+========================================= */
+
+.chopping-speech {
+  position: absolute;
+
+  right: 10%;
+  bottom: 95%;
+
+  min-width: 145px;
+  max-width: 230px;
+
+  padding: 12px 15px;
+
+  background: #fff3df;
+  color: #3e2054;
+
+  border: 2px solid #e6ad65;
+  border-radius: 20px;
+
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+
+  box-shadow: 0 5px 15px #0004;
+}
+
+/* =========================================
+   INSTRUCTION
+========================================= */
+
+.chopping-instruction {
+  position: absolute;
+
+  left: 50%;
+  bottom: 3%;
+
+  transform: translateX(-50%);
+
+  z-index: 5;
+
+  padding: 12px 20px;
+
+  background: rgba(53, 19, 79, 0.9);
+
+  border: 2px solid #e9ae65;
+  border-radius: 20px;
+
+  color: #ffe3a6;
+  font-size: 15px;
+  font-weight: 700;
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =========================================
+   NEXT BUTTON
+========================================= */
+
+.chopping-next {
+  position: absolute;
+
+  left: 50%;
+  bottom: 4%;
+
+  transform: translateX(-50%);
+
+  z-index: 9;
+
+  padding: 14px 32px;
+
+  background: linear-gradient(135deg, #e6a74e, #f7d28c);
+
+  border: 2px solid #fff0c4;
+  border-radius: 30px;
+
+  color: #3e2054;
+
+  font-size: 19px;
+  font-weight: 900;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  box-shadow: 0 6px 20px #0005;
+}
+
+.chopping-next:hover {
+  filter: brightness(1.1);
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes chopping-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+
+  70% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 701px) and (max-width: 1024px) {
+  .chopping-title {
+    width: 45%;
+    top: 5%;
+  }
+
+  .chopping-food-area {
+    top: 70%;
+    width: clamp(150px, 25vw, 250px);
+  }
+
+  .chopping-knife {
+    width: clamp(100px, 17vw, 160px);
+  }
+
+  .chopping-shahid {
+    width: clamp(150px, 22vw, 230px);
+    right: 0;
+  }
+
+  .chopping-speech {
+    max-width: 180px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .chopping-scene {
+    height: 100svh;
+    min-height: 600px;
+
+    background-position: center;
+  }
+
+  .chopping-title {
+    top: 10%;
+    width: 85%;
+    max-width: 380px;
+  }
+
+  .chopping-progress,
+  .chopping-cut-counter {
+    top: 10px;
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+
+  .chopping-progress {
+    left: 10px;
+  }
+
+  .chopping-cut-counter {
+    right: 10px;
+  }
+
+  .chopping-food-area {
+    top: 64%;
+    left: 48%;
+
+    width: clamp(140px, 40vw, 210px);
+  }
+
+  .chopping-food-label {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .chopping-knife {
+    width: clamp(95px, 26vw, 145px);
+  }
+
+  .chopping-shahid {
+    width: clamp(115px, 30vw, 160px);
+
+    right: -5px;
+    bottom: 1%;
+  }
+
+  .chopping-speech {
+    right: 12%;
+    bottom: 100%;
+
+    min-width: 115px;
+    max-width: 150px;
+
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .chopping-instruction {
+    bottom: 3%;
+
+    padding: 9px 12px;
+    font-size: 12px;
+
+    max-width: 70%;
+    white-space: normal;
+  }
+
+  .chopping-next {
+    bottom: 4%;
+    padding: 12px 25px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .chopping-title {
+    top: 12%;
+    width: 95%;
+  }
+
+  .chopping-food-area {
+    top: 60%;
+    left: 46%;
+    width: 45vw;
+  }
+
+  .chopping-knife {
+    width: 28vw;
+  }
+
+  .chopping-shahid {
+    width: 120px;
+    right: -10px;
+  }
+
+  .chopping-instruction {
+    bottom: 2%;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SHORT LANDSCAPE SCREENS
+========================================= */
+
+@media (max-height: 550px) and (min-width: 701px) {
+  .chopping-scene {
+    min-height: 550px;
+  }
+
+  .chopping-title {
+    width: min(32vw, 350px);
+  }
+
+  .chopping-food-area {
+    top: 73%;
+    width: 170px;
+  }
+
+  .chopping-shahid {
+    width: 170px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .chopping-food,
+  .chopping-knife {
+    transition: none;
+    animation: none;
+  }
+}

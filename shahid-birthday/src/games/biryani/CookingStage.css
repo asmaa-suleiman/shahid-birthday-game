@@ -1,0 +1,688 @@
+/* ========================================
+   STAGE 3 — COOKING
+======================================== */
+
+.cooking-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  background-color: #2d153e;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff5d9;
+  font-family: inherit;
+  user-select: none;
+}
+
+.cooking-scene * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   TITLE
+======================================== */
+
+.cooking-title {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(270px, 36vw, 520px);
+  max-width: 90%;
+  height: auto;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* ========================================
+   PROGRESS
+======================================== */
+
+.cooking-progress {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 20;
+  padding: 10px 18px;
+  background: rgba(48, 19, 69, 0.94);
+  border: 2px solid #f0b95e;
+  border-radius: 22px;
+  color: #ffe5a4;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px #0005;
+}
+
+.cooking-instructions {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 20;
+  padding: 11px 17px;
+  background: rgba(48, 19, 69, 0.94);
+  border: 2px solid #f0b95e;
+  border-radius: 22px;
+  color: #ffe5a4;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ========================================
+   FLOATING INGREDIENTS — NO BOXES
+======================================== */
+
+.cooking-ingredients {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.cooking-ingredient {
+  position: absolute;
+  width: clamp(75px, 9vw, 125px);
+  height: clamp(75px, 9vw, 125px);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.cooking-ingredient img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.cooking-ingredient:hover:not(.cooking-ingredient-dragging) {
+  filter: drop-shadow(0 0 10px #ffe5a4);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.cooking-ingredient-dragging {
+  opacity: 0.15;
+  cursor: grabbing;
+}
+
+.cooking-ingredient:focus-visible {
+  outline: 3px solid #ffe5a4;
+  border-radius: 12px;
+}
+
+/* ========================================
+   DRAG PREVIEW
+======================================== */
+
+.cooking-drag-preview {
+  position: absolute;
+  width: clamp(85px, 10vw, 140px);
+  height: clamp(85px, 10vw, 140px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 50;
+  filter: drop-shadow(0 10px 12px #0006);
+}
+
+.cooking-drag-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ========================================
+   POT AREA
+======================================== */
+
+.cooking-pot-area {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  transform: translate(-50%, -50%);
+  width: clamp(260px, 37vw, 530px);
+  aspect-ratio: 1.2;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cooking-pot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cooking-pot > img {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 15px #0007);
+}
+
+/* ========================================
+   FLAME
+======================================== */
+
+.cooking-flame {
+  position: absolute;
+  width: 60%;
+  height: auto;
+  left: 50%;
+  bottom: -1%;
+  transform: translateX(-50%);
+  z-index: 1;
+  animation: cooking-fire 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes cooking-fire {
+  from {
+    transform: translateX(-50%) scale(0.92);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateX(-50%) scale(1.07);
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   POT SHAKING
+======================================== */
+
+.cooking-pot-shaking {
+  animation: cooking-shake 0.28s ease-in-out infinite;
+}
+
+@keyframes cooking-shake {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateX(-3px);
+  }
+  50% {
+    transform: rotate(2deg) translateX(3px);
+  }
+}
+
+/* ========================================
+   STEAM
+======================================== */
+
+.cooking-steam {
+  position: absolute;
+  top: -25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 50%;
+  display: flex;
+  justify-content: space-around;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.cooking-steam span {
+  color: #f7e6ff;
+  font-size: clamp(45px, 6vw, 85px);
+  font-weight: 900;
+  opacity: 0;
+  animation: cooking-steam-rise 1.8s ease-out infinite;
+}
+
+.cooking-steam span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.cooking-steam span:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes cooking-steam-rise {
+  0% {
+    transform: translateY(30px) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-70px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   RESULT DISH
+======================================== */
+
+.cooking-result {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cooking-result-appear 0.8s ease both;
+}
+
+.cooking-result-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 20px #0006);
+}
+
+@keyframes cooking-result-appear {
+  0% {
+    transform: translateY(70px) scale(0.3);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-15px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   SPARKLE
+======================================== */
+
+.cooking-sparkle {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  font-size: 50px;
+  z-index: 10;
+  pointer-events: none;
+  animation: cooking-sparkle-pop 0.7s ease both;
+}
+
+@keyframes cooking-sparkle-pop {
+  from {
+    transform: translate(-50%, 20px) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -30px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   SHAHID
+======================================== */
+
+.cooking-shahid {
+  position: absolute;
+  right: 1%;
+  bottom: 1%;
+  width: clamp(160px, 23vw, 330px);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.cooking-shahid > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 15px #0007);
+}
+
+.cooking-speech {
+  position: absolute;
+  right: 5%;
+  bottom: 97%;
+  min-width: 150px;
+  max-width: 240px;
+  padding: 12px 16px;
+  background: #fff3df;
+  color: #44204f;
+  border: 3px solid #e6ad65;
+  border-radius: 22px;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 6px 15px #0005;
+}
+
+/* ========================================
+   FEED BUTTON
+======================================== */
+
+.cooking-action {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 15px 30px;
+  border: 3px solid #fff1bf;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #f4b44f, #ffe3a0);
+  color: #47214e;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #0005;
+  animation: cooking-button-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes cooking-button-pulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+/* ========================================
+   FEEDING SPOON
+======================================== */
+
+.cooking-feeding-spoon {
+  position: absolute;
+  left: 49%;
+  top: 67%;
+  width: clamp(90px, 15vw, 200px);
+  z-index: 12;
+  pointer-events: none;
+  animation: cooking-feed-animation 1.7s ease-in-out both;
+}
+
+@keyframes cooking-feed-animation {
+  0% {
+    transform: translate(0, 0) rotate(-15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translate(25vw, -14vh) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(25vw, -14vh) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   COOKING STATUS
+======================================== */
+
+.cooking-status {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 12px 26px;
+  border-radius: 25px;
+  border: 2px solid #ffcf77;
+  background: rgba(68, 24, 77, 0.95);
+  color: #ffe5a4;
+  font-size: 19px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ========================================
+   FINISH BUTTONS
+======================================== */
+
+.cooking-finish-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 12px;
+}
+
+.cooking-finish-actions button {
+  padding: 12px 20px;
+  border: 2px solid #fff0b8;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #e9a749, #ffdb91);
+  color: #44204f;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 15px #0005;
+}
+
+.cooking-finish-actions button:hover {
+  filter: brightness(1.1);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+  .cooking-title {
+    width: 45%;
+  }
+
+  .cooking-pot-area {
+    width: 42vw;
+  }
+
+  .cooking-shahid {
+    width: 24vw;
+  }
+
+  .cooking-speech {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .cooking-scene {
+    min-height: 720px;
+    background-position: center;
+  }
+
+  .cooking-title {
+    top: 9%;
+    width: 88%;
+    max-width: 380px;
+  }
+
+  .cooking-progress {
+    top: 10px;
+    left: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .cooking-instructions {
+    top: 10px;
+    right: 10px;
+    max-width: 58%;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .cooking-ingredient {
+    width: 70px;
+    height: 70px;
+  }
+
+  .cooking-ingredient:nth-child(1) {
+    left: 12% !important;
+    top: 32% !important;
+  }
+
+  .cooking-ingredient:nth-child(2) {
+    left: 36% !important;
+    top: 32% !important;
+  }
+
+  .cooking-ingredient:nth-child(3) {
+    left: 60% !important;
+    top: 32% !important;
+  }
+
+  .cooking-ingredient:nth-child(4) {
+    left: 84% !important;
+    top: 32% !important;
+  }
+
+  .cooking-ingredient:nth-child(5) {
+    left: 17% !important;
+    top: 44% !important;
+  }
+
+  .cooking-ingredient:nth-child(6) {
+    left: 43% !important;
+    top: 44% !important;
+  }
+
+  .cooking-ingredient:nth-child(7) {
+    left: 69% !important;
+    top: 44% !important;
+  }
+
+  .cooking-drag-preview {
+    width: 85px;
+    height: 85px;
+  }
+
+  .cooking-pot-area {
+    top: 70%;
+    left: 45%;
+    width: min(64vw, 300px);
+  }
+
+  .cooking-shahid {
+    right: -10px;
+    bottom: 2%;
+    width: clamp(120px, 32vw, 170px);
+  }
+
+  .cooking-speech {
+    right: 5%;
+    bottom: 100%;
+    min-width: 110px;
+    max-width: 160px;
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .cooking-action {
+    bottom: 4%;
+    padding: 12px 22px;
+    font-size: 15px;
+  }
+
+  .cooking-finish-actions {
+    bottom: 2%;
+    gap: 8px;
+  }
+
+  .cooking-finish-actions button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .cooking-feeding-spoon {
+    left: 40%;
+    top: 68%;
+    width: 100px;
+  }
+
+  @keyframes cooking-feed-animation {
+    0% {
+      transform: translate(0, 0) rotate(-15deg);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    75% {
+      transform: translate(38vw, -5vh) rotate(-10deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(38vw, -5vh) rotate(-10deg);
+      opacity: 0;
+    }
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 420px) {
+  .cooking-title {
+    top: 12%;
+    width: 96%;
+  }
+
+  .cooking-pot-area {
+    top: 70%;
+    left: 43%;
+    width: 66vw;
+  }
+
+  .cooking-shahid {
+    width: 125px;
+    right: -15px;
+  }
+
+  .cooking-finish-actions {
+    width: 95%;
+    justify-content: center;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cooking-pot-shaking,
+  .cooking-flame,
+  .cooking-steam span,
+  .cooking-result,
+  .cooking-action,
+  .cooking-feeding-spoon {
+    animation: none;
+  }
+}

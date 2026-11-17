@@ -1,0 +1,403 @@
+/* ========================================
+   BIRTHDAY CELEBRATION PAGE
+======================================== */
+
+.celebration-page {
+  position: relative;
+
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background-image: url("../assets/celebration-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #210d42;
+
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+/* ========================================
+   SHAHID CHARACTER
+======================================== */
+
+.celebration-shahid {
+  position: absolute;
+
+  height: 67%;
+  width: auto;
+  max-width: none;
+
+  left: 8%;
+  bottom: 0;
+
+  object-fit: contain;
+  z-index: 3;
+
+  animation: shahidEnter 1.3s ease-out both;
+}
+
+/* ========================================
+   PLAYER'S SELECTED AVATAR
+======================================== */
+
+.celebration-player {
+  position: absolute;
+
+  height: 65%;
+  width: auto;
+  max-width: none;
+
+  right: 8%;
+  bottom: 0;
+
+  object-fit: contain;
+  z-index: 3;
+
+  animation: playerEnter 1.3s ease-out 0.4s both;
+}
+
+/* ========================================
+   CHARACTER ENTRANCE ANIMATIONS
+======================================== */
+
+@keyframes shahidEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes playerEnter {
+  from {
+    opacity: 0;
+    transform: translateX(120px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ========================================
+   CONFETTI
+======================================== */
+
+.celebration-confetti {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 5;
+}
+
+.celebration-confetti span {
+  position: absolute;
+
+  top: -20px;
+
+  left: calc((var(--i) * 37% + 7%) / 1);
+
+  width: 9px;
+  height: 15px;
+
+  background: hsl(calc(var(--i) * 47), 95%, 70%);
+
+  border-radius: 2px;
+
+  animation: confettiFall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   BIRTHDAY MESSAGE
+======================================== */
+
+.celebration-message {
+  position: absolute;
+
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+
+  width: min(42%, 560px);
+
+  padding: 18px 20px;
+  box-sizing: border-box;
+
+  text-align: center;
+
+  background: rgba(47, 17, 82, 0.92);
+
+  border: 2px solid #ffd48d;
+  border-radius: 20px;
+
+  box-shadow:
+    0 0 20px rgba(255, 189, 108, 0.35),
+    0 10px 30px rgba(15, 0, 40, 0.4);
+
+  color: white;
+  z-index: 7;
+
+  animation: celebrationMessageIn 0.7s ease both;
+}
+
+.celebration-message h2 {
+  margin: 0 0 8px;
+
+  font-size: clamp(17px, 2vw, 29px);
+  color: #ffe4a5;
+}
+
+.celebration-message p {
+  margin: 0 0 10px;
+
+  font-size: clamp(12px, 1.2vw, 16px);
+}
+
+.celebration-screenshot {
+  font-size: clamp(11px, 1vw, 14px);
+  color: #ffd5f3;
+  line-height: 1.5;
+}
+
+/* ========================================
+   MESSAGE ANIMATION
+======================================== */
+
+@keyframes celebrationMessageIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 25px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.celebration-back {
+  position: absolute;
+
+  top: 20px;
+  left: 20px;
+
+  padding: 10px 20px;
+
+  border: 2px solid #ffdc9b;
+  border-radius: 12px;
+
+  background: #7942a7;
+  color: white;
+
+  font-family: inherit;
+  font-weight: bold;
+
+  cursor: pointer;
+  z-index: 10;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.celebration-back:hover {
+  background: #9758c8;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+  .celebration-page {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .celebration-shahid {
+    height: 56%;
+    left: 12%;
+    bottom: 10%;
+  }
+
+  .celebration-player {
+    height: 54%;
+    right: 12%;
+    bottom: 10%;
+  }
+
+  .celebration-message {
+    width: 65%;
+    bottom: 3%;
+
+    padding: 12px 15px;
+  }
+
+  .celebration-message h2 {
+    font-size: 21px;
+  }
+
+  .celebration-message p {
+    font-size: 13px;
+  }
+
+  .celebration-screenshot {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   MOBILE PHONES
+======================================== */
+
+/* ========================================
+   MOBILE - BIRTHDAY CELEBRATION
+======================================== */
+
+@media (max-width: 600px) {
+  .celebration-page {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* SHAHID - BIGGER AND CLOSER */
+
+  .celebration-shahid {
+    height: 58%;
+    width: auto;
+
+    left: 2%;
+    bottom: 12%;
+
+    object-fit: contain;
+    z-index: 4;
+  }
+
+  /* PLAYER - BIGGER AND CLOSER */
+
+  .celebration-player {
+    height: 56%;
+    width: auto;
+
+    right: 2%;
+    bottom: 12%;
+
+    object-fit: contain;
+    z-index: 4;
+  }
+
+  /* MESSAGE - SMALLER */
+
+  .celebration-message {
+    width: 90%;
+    bottom: 2%;
+
+    padding: 9px 10px;
+    border-radius: 14px;
+
+    background: rgba(47, 17, 82, 0.88);
+    border: 2px solid #ffd48d;
+
+    z-index: 7;
+  }
+
+  .celebration-message h2 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .celebration-message p {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .celebration-screenshot {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  /* BACK BUTTON */
+
+  .celebration-back {
+    top: 12px;
+    left: 12px;
+
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  /* CONFETTI */
+
+  .celebration-confetti span {
+    width: 6px;
+    height: 10px;
+  }
+}
+
+/* ========================================
+   SMALL PHONES
+======================================== */
+
+@media (max-width: 380px) {
+  .celebration-shahid {
+    height: 54%;
+    left: -2%;
+    bottom: 13%;
+  }
+
+  .celebration-player {
+    height: 52%;
+    right: -2%;
+    bottom: 13%;
+  }
+
+  .celebration-message {
+    width: 92%;
+    bottom: 2%;
+    padding: 8px;
+  }
+
+  .celebration-message h2 {
+    font-size: 14px;
+  }
+
+  .celebration-message p,
+  .celebration-screenshot {
+    font-size: 10px;
+  }
+}

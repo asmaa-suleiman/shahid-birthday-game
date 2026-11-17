@@ -1,0 +1,629 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap");
+
+/* ===================================
+   RESET
+=================================== */
+
+.game-welcome,
+.game-welcome * {
+  box-sizing: border-box;
+}
+
+/* ===================================
+   MAIN SCREEN
+=================================== */
+
+.game-welcome {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  background: #100a2c;
+
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+/* ===================================
+   BACKGROUND
+=================================== */
+
+.game-background {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  z-index: -2;
+}
+
+.game-welcome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(14, 5, 38, 0.18) 70%,
+    rgba(14, 5, 38, 0.55) 100%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===================================
+   CONTENT
+=================================== */
+
+.game-content {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* ===================================
+   TITLE
+=================================== */
+
+.game-title {
+  position: absolute;
+
+  top: 6%;
+  left: 43%;
+
+  width: min(52%, 760px);
+  max-width: 100%;
+  height: auto;
+
+  opacity: 0;
+
+  transform: translateY(-35px) scale(0.85);
+
+  filter: drop-shadow(0 0 15px rgba(255, 184, 75, 0.35));
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.game-title.visible {
+  animation: titleEntrance 0.9s ease-out forwards;
+}
+
+/* ===================================
+   DIALOGUE BOX
+=================================== */
+
+.game-dialogue {
+  position: absolute;
+
+  bottom: 5%;
+  left: 4%;
+
+  width: min(56%, 850px);
+  aspect-ratio: 3.2 / 1;
+
+  opacity: 0;
+  transform: translateY(45px);
+}
+
+.game-dialogue.visible {
+  animation: dialogueEntrance 0.7s ease-out forwards;
+}
+
+/* Decorative dialogue image */
+
+.dialogue-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Speaker */
+
+.dialogue-speaker {
+  position: absolute;
+
+  top: 13%;
+  left: 13%;
+
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(12px, 1.5vw, 24px);
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  color: #ffe6a2;
+
+  text-shadow: 0 2px 4px #15042c;
+}
+
+/* Dialogue text */
+
+.dialogue-text {
+  position: absolute;
+
+  top: 30%;
+  left: 10%;
+
+  width: 80%;
+
+  margin-top: 10px;
+
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(12px, 1.5vw, 24px);
+  font-weight: 500;
+
+  letter-spacing: 0.2px;
+  line-height: 1.35;
+
+  color: #fff7e9;
+
+  text-shadow: 0 2px 5px #13052b;
+
+  overflow-wrap: break-word;
+}
+
+/* ===================================
+   START BUTTON
+=================================== */
+
+.game-start {
+  position: absolute;
+
+  right: 4%;
+  bottom: 7%;
+
+  width: min(40%, 580px);
+  max-width: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+
+  opacity: 0;
+  transform: translateY(35px) scale(0.9);
+
+  cursor: pointer;
+}
+
+.game-start.visible {
+  animation: buttonEntrance 0.65s ease-out forwards;
+}
+
+.game-start img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  pointer-events: none;
+  user-select: none;
+
+  transition: filter 0.25s ease;
+}
+
+.game-start span {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 85%;
+
+  transform: translate(-50%, -50%);
+
+  font-family: "Baloo 2", cursive;
+  font-size: clamp(15px, 2vw, 29px);
+  font-weight: 800;
+
+  color: #fff2c9;
+
+  text-align: center;
+  white-space: nowrap;
+
+  text-shadow:
+    2px 3px 0 #380b6b,
+    0 0 10px #e49aff;
+
+  pointer-events: none;
+}
+
+/* Hover effects */
+
+@media (hover: hover) {
+  .game-start:hover img {
+    filter: brightness(1.2) drop-shadow(0 0 14px #d19aff);
+  }
+}
+
+.game-start:active {
+  scale: 0.97;
+}
+
+.game-start:focus-visible {
+  outline: 3px solid #ffe7a0;
+  outline-offset: 5px;
+  border-radius: 14px;
+}
+
+/* ===================================
+   ENTRANCE ANIMATIONS
+=================================== */
+
+@keyframes titleEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(-35px) scale(0.85);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(5px) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dialogueEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes buttonEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.9);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===================================
+   MEDIUM LAPTOPS
+   901px - 1200px
+=================================== */
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .game-title {
+    top: 7%;
+    left: 41%;
+    width: 56%;
+  }
+
+  .game-dialogue {
+    left: 3%;
+    bottom: 8%;
+
+    width: 58%;
+  }
+
+  .dialogue-speaker {
+    font-size: clamp(12px, 1.6vw, 19px);
+  }
+
+  .dialogue-text {
+    font-size: clamp(12px, 1.55vw, 19px);
+    line-height: 1.3;
+  }
+
+  .game-start {
+    right: 3%;
+    bottom: 8%;
+
+    width: 38%;
+  }
+
+  .game-start span {
+    font-size: clamp(16px, 2vw, 25px);
+  }
+}
+
+/* ===================================
+   TABLET
+   601px - 900px
+=================================== */
+
+@media (max-width: 900px) {
+  .game-background {
+    background-position: 36% center;
+  }
+
+  .game-title {
+    top: 6%;
+    left: 30%;
+
+    width: 66%;
+  }
+
+  .game-dialogue {
+    left: 5%;
+    bottom: 20%;
+
+    width: 80%;
+    aspect-ratio: 3.2 / 1;
+  }
+
+  .dialogue-speaker {
+    top: 13%;
+    left: 13%;
+
+    font-size: clamp(12px, 2.2vw, 19px);
+  }
+
+  .dialogue-text {
+    top: 30%;
+    left: 10%;
+
+    width: 80%;
+
+    font-size: clamp(12px, 2.05vw, 19px);
+    line-height: 1.3;
+  }
+
+  .game-start {
+    right: 6%;
+    bottom: 5%;
+
+    width: min(48%, 400px);
+  }
+
+  .game-start span {
+    font-size: clamp(17px, 2.6vw, 24px);
+  }
+}
+
+/* ===================================
+   MOBILE
+   600px AND BELOW
+=================================== */
+
+@media (max-width: 600px) {
+  .game-welcome {
+    min-height: 100svh;
+  }
+
+  .game-background {
+    background-position: 30% center;
+  }
+
+  .game-content {
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    padding: 24px 12px 30px;
+  }
+
+  /* Title stays at the top */
+
+  .game-title {
+    position: absolute;
+
+    top: 5%;
+    left: 5%;
+
+    width: 90%;
+    max-width: 440px;
+  }
+
+  /* Dialogue and button flow naturally */
+
+  .game-dialogue {
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    width: 100%;
+    max-width: 460px;
+
+    aspect-ratio: 3.2 / 1;
+
+    flex-shrink: 0;
+  }
+
+  .dialogue-speaker {
+    top: 12%;
+    left: 13%;
+
+    font-size: clamp(10px, 2.9vw, 15px);
+    letter-spacing: 0.5px;
+  }
+
+  .dialogue-text {
+    top: 30%;
+    left: 10%;
+
+    width: 80%;
+
+    font-size: clamp(10px, 2.7vw, 15px);
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  .game-start {
+    position: relative;
+
+    right: auto;
+    bottom: auto;
+
+    width: min(85%, 340px);
+
+    flex-shrink: 0;
+  }
+
+  .game-start span {
+    font-size: clamp(16px, 4.5vw, 23px);
+  }
+}
+
+/* ===================================
+   VERY SMALL PHONES
+   380px AND BELOW
+=================================== */
+
+@media (max-width: 380px) {
+  .game-content {
+    gap: 10px;
+    padding: 16px 8px 20px;
+  }
+
+  .game-title {
+    top: 5%;
+    left: 3%;
+    width: 94%;
+  }
+
+  .game-dialogue {
+    width: 100%;
+  }
+
+  .dialogue-speaker {
+    font-size: 10px;
+  }
+
+  .dialogue-text {
+    top: 30%;
+    left: 10%;
+
+    width: 80%;
+
+    font-size: clamp(9px, 2.7vw, 11px);
+    line-height: 1.2;
+  }
+
+  .game-start {
+    width: 90%;
+  }
+
+  .game-start span {
+    font-size: clamp(15px, 4.4vw, 19px);
+  }
+}
+
+/* ===================================
+   SHORT DESKTOP / LANDSCAPE
+=================================== */
+
+@media (max-height: 650px) and (min-width: 601px) {
+  .game-content {
+    min-height: 650px;
+  }
+
+  .game-title {
+    top: 4%;
+    width: min(45%, 600px);
+  }
+
+  .game-dialogue {
+    bottom: 5%;
+    width: min(52%, 700px);
+  }
+
+  .game-start {
+    bottom: 5%;
+    width: min(35%, 450px);
+  }
+}
+
+/* ===================================
+   SHORT MOBILE SCREENS
+=================================== */
+
+@media (max-height: 650px) and (max-width: 600px) {
+  .game-content {
+    min-height: 650px;
+    justify-content: flex-end;
+  }
+
+  .game-title {
+    top: 24px;
+  }
+}
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .game-title.visible,
+  .game-dialogue.visible,
+  .game-start.visible {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* RESPONSIVE START BUTTON TEXT */
+
+.game-start span {
+  width: 70%;
+  font-size: clamp(10px, 1.8vw, 26px);
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .game-start span {
+    font-size: clamp(11px, 2.2vw, 20px);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .game-start {
+    width: min(85%, 340px);
+  }
+
+  .game-start span {
+    width: 70%;
+    font-size: clamp(10px, 3.5vw, 18px);
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .game-start span {
+    font-size: clamp(10px, 3.2vw, 14px);
+  }
+}
