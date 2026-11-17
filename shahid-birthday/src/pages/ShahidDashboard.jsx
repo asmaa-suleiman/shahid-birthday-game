@@ -15,7 +15,7 @@ export default function ShahidDashboard({ token, onLogout }) {
     async function fetchMessages() {
       try {
         const response = await axios.get(
-          "http://localhost:4000/api/shahid/submissions",
+          "https://shahid-birthday-game-vfjs.vercel.app/api/shahid/submissions",
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -3,7 +3,7 @@ import axios from "axios";
 import "./AdminDashboard.css";
 import questions from "../data/questions";
 
-const API_URL = "http://localhost:4000/api/submissions";
+const API_URL = "https://shahid-birthday-game-vfjs.vercel.app/api/submissions";
 
 export default function AdminDashboard({ token, onLogout }) {
   const [submissions, setSubmissions] = useState([]);
