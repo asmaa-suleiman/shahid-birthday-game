@@ -38,17 +38,17 @@ const sittingAvatars = {
 const conversations = [
   {
     question: "What is your dream?",
-    reaction: "I want to travel the world!",
+    reaction: "For me, my biggest dream is to travel the world! 🌍",
     expression: "thinking",
   },
   {
     question: "What is your biggest fear?",
-    reaction: "That biryani disappears from life...",
+    reaction: "My biggest fear? Definitely a world without biryani... 😭🍛",
     expression: "laughing",
   },
   {
     question: "If you were a fictional character, what would you be?",
-    reaction: "SLENDER MAN.",
+    reaction: "I'd definitely be SLENDER MAN. 💀",
     expression: "laughing",
   },
 ];

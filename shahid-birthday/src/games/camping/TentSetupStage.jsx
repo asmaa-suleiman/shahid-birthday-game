@@ -248,7 +248,9 @@ export default function TentSetupStage({ onComplete }) {
         </div>
 
         {/* TENT BUILDING AREA */}
-        <div className="tent-building-area">
+        <div
+          className={`tent-building-area ${finished ? "tent-is-finished" : ""}`}
+        >
           <button
             type="button"
             ref={dropZoneRef}

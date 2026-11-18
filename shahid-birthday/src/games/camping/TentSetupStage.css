@@ -686,3 +686,28 @@
     font-size: 12px;
   }
 }
+
+/* Keep the completed tent in front of Shahid */
+
+.tent-shahid-area {
+  z-index: 1;
+}
+
+.tent-building-area {
+  position: relative;
+  z-index: 2;
+}
+
+.tent-is-finished {
+  z-index: 5;
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .tent-shahid-area {
+    z-index: 1;
+  }
+
+  .tent-is-finished {
+    z-index: 5;
+  }
+}
