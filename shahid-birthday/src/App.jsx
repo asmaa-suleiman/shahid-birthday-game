@@ -9,7 +9,10 @@ import ShahidDashboard from "./pages/ShahidDashboard";
 import WelcomeScreen from "./pages/WelcomeScreen";
 import StartAdventure from "./pages/StartAdventure";
 import ChooseAdventure from "./pages/ChooseAdventure";
+
 import BiryaniGame from "./games/biryani/BiryaniGame";
+import CampingGame from "./games/camping/CampingGame";
+
 import BirthdayCelebration from "./pages/BirthdayCelebration";
 import BirthdayQuestions from "./pages/BirthdayQuestions";
 import BirthdayWish from "./pages/BirthdayWish";
@@ -48,6 +51,9 @@ function BirthdayApp() {
 
     if (adventureId === "biryani") {
       setCurrentScreen("biryani");
+    }
+    if (adventureId === "camping") {
+      setCurrentScreen("camping");
     }
   }
 
@@ -138,6 +144,12 @@ function BirthdayApp() {
       {/* PAGE 4: BIRYANI GAME */}
       {currentScreen === "biryani" && (
         <BiryaniGame onComplete={handleAdventureComplete} />
+      )}
+
+      {/* CAMPING GAME */}
+      {/* CAMPING GAME */}
+      {currentScreen === "camping" && (
+        <CampingGame player={player} onComplete={handleAdventureComplete} />
       )}
 
       {/* PAGE 5: BIRTHDAY QUESTIONS */}

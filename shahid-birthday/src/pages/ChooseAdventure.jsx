@@ -8,9 +8,7 @@ import background from "../assets/background2.png";
 import shahid from "../assets/shahid.png";
 import chooseAdventure from "../assets/chooseAdventure.png";
 import biryani from "../assets/biryani.png";
-import dance from "../assets/dance.png";
-import game from "../assets/game.png";
-import restaurant from "../assets/restaurant.png";
+import camping from "../assets/camping.png";
 
 // Player avatars from Page 2
 import girl1 from "../assets/girl1.png";
@@ -34,19 +32,9 @@ const adventures = [
     image: biryani,
   },
   {
-    id: "dance",
-    title: "Dance with Shahid",
-    image: dance,
-  },
-  {
-    id: "game",
-    title: "Game Night with Shahid",
-    image: game,
-  },
-  {
-    id: "restaurant",
-    title: "Go to Restaurant",
-    image: restaurant,
+    id: "camping",
+    title: "Camping with Shahid",
+    image: camping,
   },
 ];
 
