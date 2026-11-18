@@ -10,12 +10,7 @@ export default function CampingGame({ onComplete, player }) {
   const [stage, setStage] = useState(1);
 
   return (
-    <main
-      className="camping-game"
-      style={{
-        "--camping-background": `url("${campingBg}")`,
-      }}
-    >
+    <main className="camping-game">
       <div className="camping-game-overlay" />
 
       <div className="camping-game-content">
