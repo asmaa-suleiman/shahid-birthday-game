@@ -1,124 +1,57 @@
-/* ================================
+/* =====================================
    CAMPING GAME - MAIN CONTAINER
-================================ */
+===================================== */
 
 .camping-game {
   position: relative;
-
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  isolation: isolate;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background-color: #17102f;
-  background-image: var(--camping-background);
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-size: cover;
-}
-
-/* ================================
-   BACKGROUND OVERLAY
-================================ */
-
-.camping-game-overlay {
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    to bottom,
-    rgba(13, 8, 35, 0.12) 0%,
-    rgba(25, 10, 52, 0.04) 45%,
-    rgba(12, 6, 30, 0.28) 100%
-  );
-
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ================================
-   GAME CONTENT
-================================ */
-
-.camping-game-content {
-  position: relative;
-  z-index: 1;
-
-  width: 100%;
-  max-width: 1920px;
-
-  min-height: 100vh;
-  min-height: 100dvh;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  padding: clamp(12px, 2vw, 32px);
 
   box-sizing: border-box;
 }
 
-/* Ensure each stage can fill the scene */
+/* =====================================
+   STAGE CONTENT
+===================================== */
 
-.camping-game-content > * {
+.camping-game-content {
+  position: relative;
   width: 100%;
-  min-width: 0;
-  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-/* ================================
-   TABLETS
-================================ */
+/* =====================================
+   REMOVE OLD BACKGROUND OVERLAY
+===================================== */
 
-@media (max-width: 1024px) {
+.camping-game-overlay {
+  display: none;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
   .camping-game {
-    background-position: center center;
+    width: 100%;
+    height: 100dvh;
+    background-position: center;
   }
 
   .camping-game-content {
-    padding: 16px;
-  }
-}
-
-/* ================================
-   MOBILE PHONES
-================================ */
-
-@media (max-width: 600px) {
-  .camping-game {
-    min-height: 100dvh;
-    background-position: 48% center;
-  }
-
-  .camping-game-content {
-    min-height: 100dvh;
-    padding: 10px;
-  }
-}
-
-/* ================================
-   SMALL MOBILE SCREENS
-================================ */
-
-@media (max-width: 380px) {
-  .camping-game-content {
-    padding: 6px;
-  }
-}
-
-/* ================================
-   LANDSCAPE MOBILE
-================================ */
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .camping-game-content {
-    padding: 6px 12px;
+    width: 100%;
+    height: 100%;
   }
 }

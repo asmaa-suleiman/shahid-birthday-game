@@ -10,9 +10,12 @@ export default function CampingGame({ onComplete, player }) {
   const [stage, setStage] = useState(1);
 
   return (
-    <main className="camping-game">
-      <div className="camping-game-overlay" />
-
+    <main
+      className="camping-game"
+      style={{
+        backgroundImage: stage === 1 ? `url("${campingBg}")` : "none",
+      }}
+    >
       <div className="camping-game-content">
         {stage === 1 && <TentSetupStage onComplete={() => setStage(2)} />}
 
