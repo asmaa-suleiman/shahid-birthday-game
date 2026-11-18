@@ -19,7 +19,7 @@ const submissionSchema = new mongoose.Schema(
     adventure: {
       type: String,
       required: true,
-      enum: ["biryani", "dance", "game", "restaurant"],
+      enum: ["biryani", "camping"],
     },
 
   answers: {
