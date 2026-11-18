@@ -13,7 +13,7 @@ const submissionSchema = new mongoose.Schema(
     avatar: {
       type: String,
       required: true,
-      enum: ["girl1", "girl2", "boy1", "boy2"],
+      enum: ["girl1", "girl2", "boy1", "boy2","boy3"],
     },
 
     adventure: {

@@ -22,12 +22,35 @@ function BirthdayQuestions({ onComplete }) {
     }));
   }
 
-  function handleNext() {
+  function goToNextQuestion() {
     if (isLastQuestion) {
       onComplete?.();
     } else {
       setCurrentQuestion((prev) => prev + 1);
     }
+  }
+
+  // NEXT: Save the written answer.
+  // If empty, treat it as skipped.
+  function handleNext() {
+    if (!answer.trim()) {
+      setAnswers((prev) => ({
+        ...prev,
+        [question.id]: "Skipped",
+      }));
+    }
+
+    goToNextQuestion();
+  }
+
+  // SKIP: Save "Skipped" and continue.
+  function handleSkip() {
+    setAnswers((prev) => ({
+      ...prev,
+      [question.id]: "Skipped",
+    }));
+
+    goToNextQuestion();
   }
 
   function handleBack() {
@@ -58,6 +81,7 @@ function BirthdayQuestions({ onComplete }) {
             <span>
               Question {currentQuestion + 1} of {questions.length}
             </span>
+
             <span>{Math.round(progress)}%</span>
           </div>
 
@@ -75,14 +99,16 @@ function BirthdayQuestions({ onComplete }) {
           <h2>{question.question}</h2>
 
           <textarea
-            value={answer}
+            value={answer === "Skipped" ? "" : answer}
             onChange={(e) => handleAnswer(e.target.value)}
             placeholder="Write something from your heart..."
             maxLength={500}
             rows={4}
           />
 
-          <span className="question-character-count">{answer.length}/500</span>
+          <span className="question-character-count">
+            {answer === "Skipped" ? 0 : answer.length}/500
+          </span>
         </div>
 
         <div className="questions-buttons">
@@ -94,7 +120,7 @@ function BirthdayQuestions({ onComplete }) {
             ← Back
           </button>
 
-          <button className="questions-skip" onClick={handleNext}>
+          <button className="questions-skip" onClick={handleSkip}>
             Skip
           </button>
 
