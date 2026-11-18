@@ -13,7 +13,7 @@ const avatarPoses = {
   girl1: girl1Pose,
   girl2: girl2Pose,
   boy1: boy1Pose,
-  boy2: boy2Pose,
+  boy3: boy2Pose,
 };
 
 export default function BirthdayCelebration({ onBack }) {

@@ -6,15 +6,21 @@ import quizBg from "../assets/quiz-bg.png";
 
 function BirthdayQuestions({ onComplete }) {
   const { player, answers, setAnswers } = useBirthday();
+
   const [currentQuestion, setCurrentQuestion] = useState(0);
 
   const question = questions[currentQuestion];
+
   const answer = answers[question.id] || "";
 
   const isLastQuestion = currentQuestion === questions.length - 1;
 
   const progress = ((currentQuestion + 1) / questions.length) * 100;
 
+  // Check if the player has written an answer
+  const hasAnswer = answer.trim() !== "" && answer !== "Skipped";
+
+  // Save the player's answer
   function handleAnswer(value) {
     setAnswers((prev) => ({
       ...prev,
@@ -22,6 +28,7 @@ function BirthdayQuestions({ onComplete }) {
     }));
   }
 
+  // Move to the next question or finish
   function goToNextQuestion() {
     if (isLastQuestion) {
       onComplete?.();
@@ -30,20 +37,16 @@ function BirthdayQuestions({ onComplete }) {
     }
   }
 
-  // NEXT: Save the written answer.
-  // If empty, treat it as skipped.
+  // NEXT: Only continue if the player answered
   function handleNext() {
-    if (!answer.trim()) {
-      setAnswers((prev) => ({
-        ...prev,
-        [question.id]: "Skipped",
-      }));
+    if (!hasAnswer) {
+      return;
     }
 
     goToNextQuestion();
   }
 
-  // SKIP: Save "Skipped" and continue.
+  // SKIP: Save "Skipped" and continue
   function handleSkip() {
     setAnswers((prev) => ({
       ...prev,
@@ -53,6 +56,7 @@ function BirthdayQuestions({ onComplete }) {
     goToNextQuestion();
   }
 
+  // BACK: Return to previous question
   function handleBack() {
     if (currentQuestion > 0) {
       setCurrentQuestion((prev) => prev - 1);
@@ -62,9 +66,12 @@ function BirthdayQuestions({ onComplete }) {
   return (
     <div
       className="birthday-questions-page"
-      style={{ backgroundImage: `url(${quizBg})` }}
+      style={{
+        backgroundImage: `url(${quizBg})`,
+      }}
     >
       <div className="birthday-questions-container">
+        {/* HEADER */}
         <div className="questions-header">
           <span className="questions-sparkle">✦ ✧ ✦</span>
 
@@ -76,6 +83,7 @@ function BirthdayQuestions({ onComplete }) {
           </p>
         </div>
 
+        {/* PROGRESS BAR */}
         <div className="questions-progress">
           <div className="questions-progress-info">
             <span>
@@ -88,11 +96,14 @@ function BirthdayQuestions({ onComplete }) {
           <div className="questions-progress-track">
             <div
               className="questions-progress-fill"
-              style={{ width: `${progress}%` }}
+              style={{
+                width: `${progress}%`,
+              }}
             />
           </div>
         </div>
 
+        {/* QUESTION CARD */}
         <div className="question-card" key={question.id}>
           <div className="question-decoration">💌</div>
 
@@ -111,8 +122,11 @@ function BirthdayQuestions({ onComplete }) {
           </span>
         </div>
 
+        {/* NAVIGATION BUTTONS */}
         <div className="questions-buttons">
+          {/* BACK */}
           <button
+            type="button"
             className="questions-back"
             onClick={handleBack}
             disabled={currentQuestion === 0}
@@ -120,15 +134,23 @@ function BirthdayQuestions({ onComplete }) {
             ← Back
           </button>
 
-          <button className="questions-skip" onClick={handleSkip}>
+          {/* SKIP */}
+          <button type="button" className="questions-skip" onClick={handleSkip}>
             Skip
           </button>
 
-          <button className="questions-next" onClick={handleNext}>
+          {/* NEXT / FINISH */}
+          <button
+            type="button"
+            className="questions-next"
+            onClick={handleNext}
+            disabled={!hasAnswer}
+          >
             {isLastQuestion ? "Finish 💜" : "Next →"}
           </button>
         </div>
 
+        {/* FOOTER */}
         <p className="questions-footer">
           Your answers will be a special surprise for Shahid! ✨
         </p>
